@@ -1,0 +1,27 @@
+language: python
+python:
+  - "2.6"
+  - "2.7"
+  - "3.2"
+  - "3.3"
+  - "3.4"
+  - "pypy"
+  - "pypy3"
+install:
+  - travis_retry pip install -r requirements-${TRAVIS_PYTHON_VERSION}.txt --allow-external argparse
+  - travis_retry pip install coveralls
+  - travis_retry pip install coverage
+script:
+  - PYTHONPATH=. coverage run -m nose2.__main__ -v
+after_success:
+  - coveralls
+deploy:
+  provider: pypi
+  user: jpellerin
+  password:
+    secure: Cm3DItPisb3h39kLq8ss9cmYGDoccpKgk6V5azwpdbLM3aApRdsSMvhE0J1M6uibW5ZGTe0J2LK/doAamJVDdxo/5hWdoXjoVHdqqzmBOYqVJ+WNfxkGu+3G+ZRgurdhRnrcuLjnUmXj6hj6TbondBcUSZr0X/1PxNp742dUShs=
+  on:
+    tags: true
+    all_branches: true
+matrix:
+  fast_finish: true
