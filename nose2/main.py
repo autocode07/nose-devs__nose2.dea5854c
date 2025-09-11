@@ -168,6 +168,9 @@ class PluggableTestProgram(unittest.TestProgram):
             dest='exclude_plugins', default=[],
             help="Do not load this plugin module")
         self.argparse.add_argument(
+            '--verbosity', type=int,
+            help="Set starting verbosity level (int). " "Applies before -v and -q")
+        self.argparse.add_argument(
             '--verbose', '-v', action='count', default=0, help="print test case names and statuses")
         self.argparse.add_argument('--quiet', action='store_const',
                                    dest='verbose', const=0)
