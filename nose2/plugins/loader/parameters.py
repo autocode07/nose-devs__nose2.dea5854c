@@ -91,9 +91,6 @@ class Parameters(Plugin):
             # generate the methods to be loaded by the testcase loader
             self._generate(event, name, method, testCaseClass)
 
-    def getTestMethodNames(self, event):
-        return self.getTestCaseNames(event)
-
     def loadTestsFromModule(self, event):
         """Load tests from parameterized test functions in the module"""
         module = event.module
