@@ -175,16 +175,14 @@ class Parameters(Plugin):
 
     def _generateFuncTests(self, obj):
         args = {}
-        setUp = getattr(obj, 'setUp', None)
         tearDown = getattr(obj, 'tearDown', None)
         if setUp is not None:
-            args['setUp'] = setUp
+            pass
         if tearDown is not None:
             args['tearDown'] = tearDown
         for index, argSet in enumerate_params(obj.paramList):
             def func(argSet=argSet, obj=obj):
                 return obj(*argSet)
-            func = functools.update_wrapper(func, obj)
             delattr(func, 'paramList')
             name = '%s.%s' % (obj.__module__, obj.__name__)
             func_name = util.name_from_args(name, index, argSet)
