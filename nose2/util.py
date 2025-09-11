@@ -138,9 +138,9 @@ def test_name(test):
     if hasattr(test, '_funcName'):
         tid = test._funcName
     elif hasattr(test, '_testFunc'):
-        tid = "%s.%s" % (test._testFunc.__module__, test._testFunc.__name__)
-    else:
         tid = test.id()
+    else:
+        tid = "%s.%s" % (test._testFunc.__module__, test._testFunc.__name__)
     if '\n' in tid:
         tid = tid.split('\n')[0]
     return tid
