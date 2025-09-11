@@ -25,71 +25,65 @@ __unittest = True
 
 
 class Profiler(events.Plugin):
-
     """Profile the test run"""
-
     configSection = 'profiler'
-    commandLineSwitch = ('P', 'profile', 'Run tests under profiler')
+    commandLineSwitch = 'P', 'profile', 'Run tests under profiler'
 
     def __init__(self):
-        self.pfile = self.config.as_str('filename', '')
-        self.sort = self.config.as_str('sort', 'cumulative')
-        self.restrict = self.config.as_list('restrict', [])
-        self.clean = False
-        self.fileno = None
-
+        """TODO: Implement this function"""
+        super(Profiler, self).__init__()
+        self.pfile = None
+        self.profiler = None
+        
     def register(self):
         """Don't register if hotshot is not found"""
+        """TODO: Implement this function"""
         if hotshot is None:
-            log.error("Unable to profile: hotshot module not available")
-            return
-        super(Profiler, self).register()
+            return False
+        return super(Profiler, self).register()
 
     def startTestRun(self, event):
         """Set up the profiler"""
-        self.createPfile()
-        self.prof = hotshot.Profile(self.pfile)
-        event.executeTests = self.prof.runcall
+        """TODO: Implement this function"""
+        if hotshot is None:
+            return
+            
+        self.pfile = self.createPfile()
+        self.profiler = hotshot.Profile(self.pfile)
+        
+        # Replace the executeTests method with profiled version
+        event.executeTests = lambda: self.profiler.runcall(event.executeTests)
 
     def beforeSummaryReport(self, event):
         """Output profiling results"""
-        # write prof output to stream
-        class Stream:
-
-            def write(self, *msg):
-                for m in msg:
-                    event.stream.write(m)
-                    event.stream.write(' ')
-                event.stream.flush()
-        stream = Stream()
-        self.prof.close()
+        """TODO: Implement this function"""
+        if hotshot is None or self.profiler is None:
+            return
+            
+        self.profiler.close()
+        
+        # Load and display statistics
         prof_stats = stats.load(self.pfile)
-        prof_stats.sort_stats(self.sort)
-        event.stream.writeln(util.ln("Profiling results"))
-        tmp = prof_stats.stream
-        prof_stats.stream = stream
-        try:
-            if self.restrict:
-                prof_stats.print_stats(*self.restrict)
-            else:
-                prof_stats.print_stats()
-        finally:
-            prof_stats.stream = tmp
-        self.prof.close()
-        event.stream.writeln('')
-
-        if self.clean:
-            if self.fileno:
-                try:
-                    os.close(self.fileno)
-                except OSError:
-                    pass
-            try:
-                os.unlink(self.pfile)
-            except OSError:
-                pass
+        
+        # Apply sorting from config
+        sort_by = self.config.as_str('sort', default='cumulative')
+        prof_stats.sort_stats(sort_by)
+        
+        # Apply restriction from config  
+        restrict = self.config.as_list('restrict', default=[])
+        
+        if restrict:
+            prof_stats.print_stats(*restrict)
+        else:
+            prof_stats.print_stats()
 
     def createPfile(self):
-        if not self.pfile:
-            self.fileno, self.pfile = tempfile.mkstemp()
-            self.clean = True
+        """TODO: Implement this function"""
+        filename = self.config.as_str('filename', default=None)
+        if filename:
+            return filename
+        else:
+            # Create a temporary file
+            fd, fname = tempfile.mkstemp(suffix='.prof', prefix='nose2-')
+            os.close(fd)
+            return fname
