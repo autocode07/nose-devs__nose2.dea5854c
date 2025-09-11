@@ -198,7 +198,6 @@ class Plugin(six.with_metaclass(PluginMeta)):
 
 
 class Hook(object):
-
     """A plugin hook
 
     Each plugin method in the :class:`nose2.events.PluginInterface` is
@@ -216,18 +215,19 @@ class Hook(object):
     """
 
     def __init__(self, method):
+        """TODO: Implement this function"""
         self.method = method
         self.plugins = []
 
     def __call__(self, event):
-        for plugin in self.plugins[:]:
-            result = getattr(plugin, self.method)(event)
-            if event.handled:
-                return result
+        """TODO: Implement this function"""
+        for plugin in self.plugins:
+            if hasattr(plugin, self.method):
+                getattr(plugin, self.method)(event)
 
     def append(self, plugin):
-        if plugin not in self.plugins:
-            self.plugins.append(plugin)
+        """TODO: Implement this function"""
+        self.plugins.append(plugin)
 
 
 class PluginInterface(object):
