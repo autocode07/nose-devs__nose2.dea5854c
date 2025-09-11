@@ -852,56 +852,14 @@ class MatchPathEvent(Event):
         super(MatchPathEvent, self).__init__(**kw)
 
 
-class GetTestCaseNamesEvent(Event):
-
-    """Event fired to find test case names in a test case.
-
-    Plugins may return a list of names and set ``handled`` on this
-    event to force test case name selection.
-
-
-    .. attribute :: loader
-
-       Test loader instance
-
-    .. attribute :: testCase
-
-       The :class:`unittest.TestCase` instance being loaded.
-
-    .. attribute :: testMethodPrefix
-
-       Set this to change the test method prefix. Unless set by a plugin,
-       it is None.
-
-    .. attribute :: extraNames
-
-       A list of extra test names to load from the test case. To cause
-       extra tests to be loaded from the test case, append the names
-       to this list. Note that the names here must be attributes of
-       the test case.
-
-    .. attribute :: excludedNames
-
-       A list of names to exclude from test loading. Add names to this
-       list to prevent other plugins from loading the named tests.
-
-    .. attribute :: isTestMethod
-
-       Callable that plugins can use to examine test case attributes to
-       determine whether nose2 thinks they are test methods.
-
-    """
-    _attrs = Event._attrs + ('loader', 'testCase', 'testMethodPrefix',
-                             'extraNames', 'excludedNames', 'isTestMethod')
-
-    def __init__(self, loader, testCase, isTestMethod, **kw):
-        self.loader = loader
-        self.testCase = testCase
-        self.testMethodPrefix = None
-        self.extraNames = []
-        self.excludedNames = []
-        self.isTestMethod = isTestMethod
-        super(GetTestCaseNamesEvent, self).__init__(**kw)
+def __init__(self, loader, testCase, isTestMethod, **kw):
+    self.loader = loader
+    self.testCase = testCase
+    self.isTestMethod = isTestMethod
+    self.testMethodPrefix = None
+    self.extraNames = []
+    self.excludedNames = []
+    super(GetTestCaseNamesEvent, self).__init__(**kw)
 
 
 class ResultSuccessEvent(Event):
