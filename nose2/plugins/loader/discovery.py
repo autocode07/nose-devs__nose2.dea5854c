@@ -217,16 +217,9 @@ class Discoverer(object):
             yield loader.loadTestsFromModule(module)
 
     def _find_tests_in_module(self, event, module, top_level_dir):
-        # only called from loadTestsFromName
-        yield event.loader.loadTestsFromModule(module)
-        # may be a package; recurse into __path__ if so
-        pkgpath = getattr(module, '__path__', None)
-        if pkgpath:
-            for entry in pkgpath:
-                full_path = os.path.abspath(os.path.join(top_level_dir, entry))
-                for test in self._find_tests_in_dir(
-                    event, full_path, top_level_dir):
-                    yield test
+        """TODO: Implement this function"""
+        loader = event.loader
+        yield loader.loadTestsFromModule(module)
 
     def _match_path(self, path, full_path, pattern):
         # override this method to use alternative matching strategy
