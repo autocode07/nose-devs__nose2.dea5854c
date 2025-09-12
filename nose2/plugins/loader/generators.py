@@ -61,18 +61,15 @@ class Generators(Plugin):
 
     def loadTestsFromTestCase(self, event):
         """Load generator tests from test case"""
-        log.debug('loadTestsFromTestCase %s', event.testCase)
-        testCaseClass = event.testCase
-        for name in dir(testCaseClass):
-            method = getattr(testCaseClass, name)
-            if (name.startswith(self.session.testMethodPrefix) and
-                hasattr(getattr(testCaseClass, name), '__call__') and
-                util.isgenerator(method)):
-                instance = testCaseClass(name)
-                event.extraTests.extend(
-                    self._testsFromGenerator(
-                        event, name, method(instance), testCaseClass)
-                )
+        testCase = event.testCase
+        for name in dir(testCase.__class__):
+            if name.startswith(self.session.testMethodPrefix):
+                method = getattr(testCase.__class__, name)
+                if hasattr(method, '__call__') and util.isgenerator(method):
+                    event.extraTests.extend(
+                        self._testsFromGeneratorMethod(
+                            event, name, method, testCase)
+                    )
 
     def loadTestsFromTestClass(self, event):
         testCaseClass = event.testCase
