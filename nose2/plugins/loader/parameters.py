@@ -183,7 +183,8 @@ class Parameters(Plugin):
             args['tearDown'] = tearDown
         for index, argSet in enumerate_params(obj.paramList):
             def func(argSet=argSet, obj=obj):
-                return obj(*argSet)
+                """TODO: Implement this function"""
+                pass
             func = functools.update_wrapper(func, obj)
             delattr(func, 'paramList')
             name = '%s.%s' % (obj.__module__, obj.__name__)

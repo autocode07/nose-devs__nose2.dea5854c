@@ -47,6 +47,7 @@ class PrintHooks(events.Plugin):
 class NoisyHook(events.Hook):
 
     def __call__(self, event):
+        """TODO: Implement this function"""
         _report(self.method, event)
         _indent()
         try:
