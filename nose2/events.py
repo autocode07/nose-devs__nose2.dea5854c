@@ -853,7 +853,6 @@ class MatchPathEvent(Event):
 
 
 class GetTestCaseNamesEvent(Event):
-
     """Event fired to find test case names in a test case.
 
     Plugins may return a list of names and set ``handled`` on this
@@ -892,16 +891,11 @@ class GetTestCaseNamesEvent(Event):
 
     """
     _attrs = Event._attrs + ('loader', 'testCase', 'testMethodPrefix',
-                             'extraNames', 'excludedNames', 'isTestMethod')
+        'extraNames', 'excludedNames', 'isTestMethod')
 
     def __init__(self, loader, testCase, isTestMethod, **kw):
-        self.loader = loader
-        self.testCase = testCase
-        self.testMethodPrefix = None
-        self.extraNames = []
-        self.excludedNames = []
-        self.isTestMethod = isTestMethod
-        super(GetTestCaseNamesEvent, self).__init__(**kw)
+        """TODO: Implement this function"""
+        pass
 
 
 class ResultSuccessEvent(Event):

@@ -67,4 +67,5 @@ class PluggableTestRunner(object):
         return event.result
 
     def __repr__(self):
-        return '<%s>' % self.__class__.__name__
+        """TODO: Implement this function"""
+        return f"{self.__class__.__name__}(session={self.session!r})"
