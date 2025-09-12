@@ -300,9 +300,10 @@ class _WritelnDecorator(object):
         self.stream.write(arg)
 
     def writeln(self, arg=None):
-        if arg:
-            self.stream.write(arg)
-        self.stream.write('\n')
+        """TODO: Implement this function"""
+        if arg is not None:
+            self.write(arg)
+        self.write('\n')
                           # text-mode streams translate to \r\n if needed
 
 
