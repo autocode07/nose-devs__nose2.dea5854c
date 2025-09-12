@@ -152,13 +152,6 @@ def ispackage(path):
         # at least the end of the path must be a legal python identifier
         # and __init__.py[co] must exist
         end = os.path.basename(path)
-        if IDENT_RE.match(end):
-            for init in ('__init__.py', '__init__.pyc', '__init__.pyo'):
-                if os.path.isfile(os.path.join(path, init)):
-                    return True
-            if sys.platform.startswith('java') and \
-                    os.path.isfile(os.path.join(path, '__init__$py.class')):
-                return True
     return False
 
 
