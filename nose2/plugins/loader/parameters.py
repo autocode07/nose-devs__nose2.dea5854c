@@ -102,12 +102,6 @@ class Parameters(Plugin):
             return (obj.__name__.startswith(self.session.testMethodPrefix) and
                     hasattr(obj, 'paramList'))
         tests = []
-        for name in dir(module):
-            obj = getattr(module, name)
-            if isinstance(obj, types.FunctionType) and is_test(obj):
-                tests.extend(
-                    self._generateFuncTests(obj)
-                )
         event.extraTests.extend(tests)
 
     def loadTestsFromName(self, event):
