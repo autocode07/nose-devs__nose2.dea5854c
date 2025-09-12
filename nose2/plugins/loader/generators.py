@@ -61,18 +61,15 @@ class Generators(Plugin):
 
     def loadTestsFromTestCase(self, event):
         """Load generator tests from test case"""
-        log.debug('loadTestsFromTestCase %s', event.testCase)
-        testCaseClass = event.testCase
-        for name in dir(testCaseClass):
-            method = getattr(testCaseClass, name)
-            if (name.startswith(self.session.testMethodPrefix) and
-                hasattr(getattr(testCaseClass, name), '__call__') and
-                util.isgenerator(method)):
-                instance = testCaseClass(name)
-                event.extraTests.extend(
-                    self._testsFromGenerator(
-                        event, name, method(instance), testCaseClass)
-                )
+        testCase = event.testCase
+        for name in dir(testCase.__class__):
+            if name.startswith(self.session.testMethodPrefix):
+                method = getattr(testCase.__class__, name)
+                if hasattr(method, '__call__') and util.isgenerator(method):
+                    event.extraTests.extend(
+                        self._testsFromGeneratorMethod(
+                            event, name, method, testCase)
+                    )
 
     def loadTestsFromTestClass(self, event):
         testCaseClass = event.testCase
@@ -89,13 +86,13 @@ class Generators(Plugin):
 
     def getTestCaseNames(self, event):
         """Get generator test case names from test case class"""
-        log.debug('getTestCaseNames %s', event.testCase)
-        names = filter(event.isTestMethod, dir(event.testCase))
-        klass = event.testCase
-        for name in names:
-            method = getattr(klass, name)
-            if util.isgenerator(method):
-                event.excludedNames.append(name)
+        testCaseClass = event.testCase
+        for name in dir(testCaseClass):
+            method = getattr(testCaseClass, name)
+            if (name.startswith(self.session.testMethodPrefix) and
+                hasattr(getattr(testCaseClass, name), '__call__') and
+                util.isgenerator(method)):
+                event.extraNames.append(name)
 
     def getTestMethodNames(self, event):
         return self.getTestCaseNames(event)
