@@ -37,17 +37,16 @@ class PluggableTestLoader(object):
         Fires :func:`loadTestsFromModule` hook.
 
         """
-        evt = events.LoadFromModuleEvent(self, module)
-        result = self.session.hooks.loadTestsFromModule(evt)
-        if evt.handled:
-            suite = result or self.suiteClass()
+        event = events.LoadFromModuleEvent(self, module)
+        result = self.session.hooks.loadTestsFromModule(event)
+        log.debug('loadTestsFromModule event %s result %s', event, result)
+        if event.handled:
+            suites = result or []
         else:
-            suite = self.suiteClass(evt.extraTests)
-        filterevt = events.ModuleSuiteEvent(self, module, suite)
-        result = self.session.hooks.moduleLoadedSuite(filterevt)
-        if result:
-            return result or self.suiteClass()
-        return filterevt.suite
+            suites = []
+        if event.extraTests:
+            suites.extend(event.extraTests)
+        return self.suiteClass(suites)
 
     def loadTestsFromNames(self, testNames, module=None):
         """Load tests from test names.
