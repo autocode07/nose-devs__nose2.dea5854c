@@ -407,55 +407,13 @@ class ResultCreatedEvent(Event):
         super(ResultCreatedEvent, self).__init__(**kw)
 
 
-class StartTestRunEvent(Event):
-
-    """Event fired when test run is about to start.
-
-    Test collection is complete before this event fires, but
-    no tests have yet been executed.
-
-    .. attribute :: runner
-
-       Test runner
-
-    .. attribute :: suite
-
-       Top-level test suite to execute. Plugins can filter this suite,
-       or set event.suite to change which tests execute (or how they
-       execute).
-
-    .. attribute :: result
-
-       Test result
-
-    .. attribute :: startTime
-
-       Timestamp of test run start
-
-    .. attribute :: executeTests
-
-       Callable that will be used to execute tests.  Plugins may set
-       this attribute to wrap or otherwise change test execution. The
-       callable must match the signature::
-
-         def execute(suite, result):
-             ...
-
-    To prevent normal test execution, plugins may set ``handled`` on
-    this event to True. When ``handled`` is true, the test executor
-    does not run at all.
-
-    """
-    _attrs = Event._attrs + ('runner', 'suite', 'result', 'startTime',
-                             'executeTests')
-
-    def __init__(self, runner, suite, result, startTime, executeTests, **kw):
-        self.suite = suite
-        self.runner = runner
-        self.result = result
-        self.startTime = startTime
-        self.executeTests = executeTests
-        super(StartTestRunEvent, self).__init__(**kw)
+def __init__(self, runner, suite, result, startTime, executeTests, **kw):
+    self.runner = runner
+    self.suite = suite
+    self.result = result
+    self.startTime = startTime
+    self.executeTests = executeTests
+    super(StartTestRunEvent, self).__init__(**kw)
 
 
 class StopTestRunEvent(Event):
@@ -811,15 +769,7 @@ class HandleFileEvent(Event):
     _attrs = Event._attrs + ('loader', 'name', 'path', 'pattern',
                              'topLevelDirectory')
 
-    def __init__(self, loader, name, path, pattern, topLevelDirectory, **kw):
-        self.extraTests = []
-        self.path = path
-        self.loader = loader
-        self.name = name
-        # note: pattern may be None if not called during test discovery
-        self.pattern = pattern
-        self.topLevelDirectory = topLevelDirectory
-        super(HandleFileEvent, self).__init__(**kw)
+    _attrs = Event._attrs + ('loader', 'name', 'path', 'pattern', 'topLevelDirectory')
 
 
 class MatchPathEvent(Event):
