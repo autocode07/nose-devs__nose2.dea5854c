@@ -296,5 +296,8 @@ def discover(*args, **kwargs):
     ``module`` is discarded, to force test discovery.
 
     """
-    kwargs['module'] = None
-    return main(*args, **kwargs)
+    # Remove 'module' from kwargs to force test discovery
+    kwargs.pop('module', None)
+    
+    # Call PluggableTestProgram with the remaining args and kwargs
+    return PluggableTestProgram(*args, **kwargs)
