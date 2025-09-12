@@ -244,14 +244,15 @@ class GeneratorFunctionCase(ut2.FunctionTestCase):
 
 def GeneratorMethodCase(cls):
     class _GeneratorMethodCase(GeneratorFunctionCase):
+        if util.has_class_fixtures(cls):
 
-        @classmethod
-        def setUpClass(klass):
-            if hasattr(cls, 'setUpClass'):
-                cls.setUpClass()
+            @classmethod
+            def setUpClass(klass):
+                if hasattr(cls, 'setUpClass'):
+                    cls.setUpClass()
 
-        @classmethod
-        def tearDownClass(klass):
-            if hasattr(cls, 'tearDownClass'):
-                cls.tearDownClass()
+            @classmethod
+            def tearDownClass(klass):
+                if hasattr(cls, 'tearDownClass'):
+                    cls.tearDownClass()
     return _GeneratorMethodCase
