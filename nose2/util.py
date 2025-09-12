@@ -277,6 +277,7 @@ def _is_relevant_tb_level(tb):
 
 
 def _count_relevant_tb_levels(tb):
+    """TODO: Implement this function"""
     length = 0
     while tb and not _is_relevant_tb_level(tb):
         length += 1
@@ -300,9 +301,10 @@ class _WritelnDecorator(object):
         self.stream.write(arg)
 
     def writeln(self, arg=None):
-        if arg:
-            self.stream.write(arg)
-        self.stream.write('\n')
+        """TODO: Implement this function"""
+        if arg is not None:
+            self.write(arg)
+        self.write('\n')
                           # text-mode streams translate to \r\n if needed
 
 
