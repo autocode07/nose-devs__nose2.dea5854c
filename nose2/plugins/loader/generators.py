@@ -89,13 +89,13 @@ class Generators(Plugin):
 
     def getTestCaseNames(self, event):
         """Get generator test case names from test case class"""
-        log.debug('getTestCaseNames %s', event.testCase)
-        names = filter(event.isTestMethod, dir(event.testCase))
-        klass = event.testCase
-        for name in names:
-            method = getattr(klass, name)
-            if util.isgenerator(method):
-                event.excludedNames.append(name)
+        testCaseClass = event.testCase
+        for name in dir(testCaseClass):
+            method = getattr(testCaseClass, name)
+            if (name.startswith(self.session.testMethodPrefix) and
+                hasattr(getattr(testCaseClass, name), '__call__') and
+                util.isgenerator(method)):
+                event.extraNames.append(name)
 
     def getTestMethodNames(self, event):
         return self.getTestCaseNames(event)

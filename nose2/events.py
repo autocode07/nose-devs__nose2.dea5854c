@@ -811,15 +811,7 @@ class HandleFileEvent(Event):
     _attrs = Event._attrs + ('loader', 'name', 'path', 'pattern',
                              'topLevelDirectory')
 
-    def __init__(self, loader, name, path, pattern, topLevelDirectory, **kw):
-        self.extraTests = []
-        self.path = path
-        self.loader = loader
-        self.name = name
-        # note: pattern may be None if not called during test discovery
-        self.pattern = pattern
-        self.topLevelDirectory = topLevelDirectory
-        super(HandleFileEvent, self).__init__(**kw)
+    _attrs = Event._attrs + ('loader', 'name', 'path', 'pattern', 'topLevelDirectory')
 
 
 class MatchPathEvent(Event):
