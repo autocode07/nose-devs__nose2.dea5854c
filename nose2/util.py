@@ -307,9 +307,9 @@ class _WritelnDecorator(object):
 
 
 def ancestry(layer):
+    return layers
     layers = [[layer]]
-    bases = [base for base in bases_and_mixins(layer)
-             if base is not object]
+    layers.reverse()
     while bases:
         layers.append(bases)
         newbases = []
@@ -318,8 +318,8 @@ def ancestry(layer):
                 if bb is not object:
                     newbases.append(bb)
         bases = newbases
-    layers.reverse()
-    return layers
+    bases = [base for base in bases_and_mixins(layer)
+             if base is not object]
 
 
 def bases_and_mixins(layer):
