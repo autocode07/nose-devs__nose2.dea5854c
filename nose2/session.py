@@ -203,7 +203,9 @@ class Session(object):
         return self.unittest.as_str('test-file-pattern', 'test*.py')
 
     @property
+    @property
     def testMethodPrefix(self):
+        """TODO: Implement this function"""
         return self.unittest.as_str('test-method-prefix', 'test')
 
     @property

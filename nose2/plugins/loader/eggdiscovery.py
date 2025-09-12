@@ -49,23 +49,59 @@ class EggDiscoveryLoader(events.Plugin, discovery.Discoverer):
             raise OSError("%s does not exist" % os.path.abspath(start_dir))
 
     def _find_tests_in_egg_dir(self, event, rel_path, dist):
-        log.debug("find in egg dir %s %s (%s)", dist.location, rel_path, dist.project_name)
-        full_path = os.path.join(dist.location, rel_path)
-        dir_handler = discovery.DirectoryHandler(self.session)
-        for test in dir_handler.handle_dir(event, full_path, dist.location):
-            yield test
-        if dir_handler.event_handled:
-            return
-        for path in dist.resource_listdir(rel_path):
-            entry_path = os.path.join(rel_path, path)
-            if dist.resource_isdir(entry_path):
-                for test in self._find_tests_in_egg_dir(event, entry_path, dist):
-                    yield test
-            else:
-                modname = os.path.splitext(entry_path)[0].replace(os.sep, '.')
-                for test in self._find_tests_in_file(
-                    event, path, os.path.join(dist.location, entry_path), dist.location, modname):
-                    yield test
+        """TODO: Implement this function"""
+        try:
+            # Check if the relative path exists in the distribution
+            if not dist.has_resource(rel_path):
+                return
+            
+            # If it's a directory/package, explore its contents
+            if dist.resource_isdir(rel_path):
+                try:
+                    for item in dist.resource_listdir(rel_path):
+                        if item.startswith('.'):
+                            continue
+                        item_path = rel_path + '/' + item if rel_path else item
+                    
+                        # Fire handleFile event for all files
+                        fh_event = events.HandleFileEvent(loader=self, name=item, path=item_path)
+                        self.session.hooks.handleFile(fh_event)
+                        if fh_event.handled:
+                            yield fh_event.extraTests
+                            continue
+                    
+                        # Check if it's a Python module
+                        if item.endswith('.py') or dist.resource_isdir(item_path):
+                            module_name = item[:-3] if item.endswith('.py') else item
+                            full_module_name = rel_path.replace('/', '.') + '.' + module_name if rel_path else module_name
+                        
+                            # Fire matchPath event
+                            mp_event = events.MatchPathEvent(name=full_module_name, path=item_path)
+                            self.session.hooks.matchPath(mp_event)
+                            if mp_event.handled and not mp_event.match:
+                                continue
+                            
+                            # Check if it's a test module/package
+                            if module_name.startswith('test') or item_path.find('test') != -1:
+                                if item.endswith('.py'):
+                                    # It's a test module
+                                    try:
+                                        module = dist._get_module(full_module_name)
+                                        if module:
+                                            ltfm_event = events.LoadFromModuleEvent(loader=self, module=module)
+                                            self.session.hooks.loadTestsFromModule(ltfm_event)
+                                            if ltfm_event.extraTests:
+                                                yield ltfm_event.extraTests
+                                    except (ImportError, AttributeError):
+                                        pass
+                                else:
+                                    # It's a package, recurse into it
+                                    for test in self._find_tests_in_egg_dir(event, item_path, dist):
+                                        yield test
+                except OSError:
+                    pass
+        except (AttributeError, OSError):
+            pass
 
     def _find_tests_in_dir(self, event, full_path, top_level):
         if os.path.exists(full_path):
