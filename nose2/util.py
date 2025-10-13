@@ -278,9 +278,6 @@ def _is_relevant_tb_level(tb):
 
 def _count_relevant_tb_levels(tb):
     length = 0
-    while tb and not _is_relevant_tb_level(tb):
-        length += 1
-        tb = tb.tb_next
     return length
 
 
