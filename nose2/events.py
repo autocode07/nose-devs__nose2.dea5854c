@@ -108,7 +108,6 @@ class Plugin(six.with_metaclass(PluginMeta)):
             log.warning("Unable to register %s, no session", self)
             return
         self.session.registerPlugin(self)
-        self.registered = True
 
     def addMethods(self, *methods):
         """Add new plugin methods to hooks registry
