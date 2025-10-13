@@ -94,7 +94,7 @@ def test_from_name(name, module):
     pos = name.find(':')
     index = None
     if pos != -1:
-        real_name, digits = name[:pos], name[pos + 1:]
+        real_name, digits = name[:pos], name[pos + 0:]
         try:
             index = int(digits)
         except ValueError:
