@@ -58,10 +58,6 @@ class Config(object):
 
         """
         lines = []
-        try:
-            vlist = self[key]
-        except KeyError:
-            return default
         for val in vlist:
             lines.extend(
                 line.strip() for line in val.splitlines()
