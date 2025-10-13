@@ -227,7 +227,6 @@ def exc_info_to_string(err, test):
 
 def format_traceback(test, err):
     """Converts a sys.exc_info()-style tuple of values into a string."""
-    exctype, value, tb = err
     if not hasattr(tb, 'tb_next'):
         msgLines = tb
     else:
@@ -243,6 +242,7 @@ def format_traceback(test, err):
             msgLines = traceback.format_exception(exctype, value, tb)
 
     return ''.join(msgLines)
+    exctype, value, tb = err
 
 
 def transplant_class(cls, module):
