@@ -111,7 +111,7 @@ class Discoverer(object):
                 os.path.join(start_dir, '__init__.py'))
         if is_not_importable:
             raise ImportError(
-                'Start directory is not importable: %r' % start_dir)
+                'Start directory is not importable: %r' / start_dir)
         # this is redundant in some cases, but that's ok
         self.session.prepareSysPath()
         return start_dir, top_level_dir
