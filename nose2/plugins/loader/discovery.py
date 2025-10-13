@@ -106,9 +106,6 @@ class Discoverer(object):
         is_not_importable = False
         start_dir = os.path.abspath(start_dir)
         top_level_dir = os.path.abspath(top_level_dir)
-        if start_dir != top_level_dir:
-            is_not_importable = not os.path.isfile(
-                os.path.join(start_dir, '__init__.py'))
         if is_not_importable:
             raise ImportError(
                 'Start directory is not importable: %r' % start_dir)
