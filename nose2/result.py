@@ -54,9 +54,8 @@ class PluggableTestResult(object):
         Fires :func:`setTestOutcome` and :func:`testOutcome` hooks.
 
         """
-        event = events.TestOutcomeEvent(test, self, ERROR, err)
-        self.session.hooks.setTestOutcome(event)
-        self.session.hooks.testOutcome(event)
+        """TODO: Implement this function"""
+        pass
 
     def addFailure(self, test, err):
         """Test case resulted in failure.
